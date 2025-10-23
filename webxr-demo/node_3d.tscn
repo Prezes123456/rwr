@@ -1,6 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://b1ssk4ulbjq6"]
+[gd_scene load_steps=5 format=3 uid="uid://b1ssk4ulbjq6"]
 
 [ext_resource type="Script" path="res://node_3d.gd" id="1_dw7sv"]
+[ext_resource type="ArrayMesh" uid="uid://05u33bs762md" path="res://assets/models/Sketchfab_Scene_handSmooth_001_lambert1_0.res" id="2_f2rx4"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_h07al"]
 size = Vector3(0.1, 0.1, 0.1)
@@ -21,11 +22,21 @@ tracker = &"left_hand"
 [node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/LeftController"]
 mesh = SubResource("BoxMesh_h07al")
 
+[node name="HandLeftRoot" type="Node3D" parent="XROrigin3D/LeftController"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/LeftController/HandLeftRoot"]
+mesh = ExtResource("2_f2rx4")
+
 [node name="RightController" type="XRController3D" parent="XROrigin3D"]
 tracker = &"right_hand"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/RightController"]
 mesh = SubResource("BoxMesh_g1ixx")
+
+[node name="HandRightRoot" type="Node3D" parent="XROrigin3D/RightController"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/RightController/HandRightRoot"]
+mesh = ExtResource("2_f2rx4")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
